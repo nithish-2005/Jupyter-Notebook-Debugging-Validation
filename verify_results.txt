@@ -1,0 +1,159 @@
+Running notebook: c:\project\NM\Module 02 - Code Notebook and Dependencies\01_notebook_errors.ipynb
+Hello, Alice!
+10
+4.0
+  [SUCCESS] Notebook c:\project\NM\Module 02 - Code Notebook and Dependencies\01_notebook_errors.ipynb ran successfully without errors.
+Running notebook: c:\project\NM\Module 02 - Code Notebook and Dependencies\02_data_and_ml_errors.ipynb
+Original data:
+   age  salary
+0   25   50000
+1   30   60000
+2   35   70000
+3   40   80000
+After overwriting:
+   age  salary
+0   25   50000
+1   30   60000
+2   35   70000
+3   40   80000
+  [ERROR] Cell 7 failed: expected an indented block after 'if' statement on line 2 (<string>, line 4)
+  Code causing error:
+# CORRECT VERSION (uncomment to fix):
+if 'non_existent_column' in df.columns:
+    # print(df['non_existent_column']) # ERROR PREVENTED
+else:
+    print("Column 'non_existent_column' not found. Available columns:", df.columns.tolist())
+
+  [ERROR] Cell 9 failed: single positional indexer is out-of-bounds
+  Code causing error:
+# List indexing
+my_list = [10, 20, 30]
+# print(my_list[5]) # ERROR PREVENTED  # IndexError: only indices 0-2 exist
+
+# DataFrame iloc
+df = pd.DataFrame({'x': [1, 2, 3]})
+print(df.iloc[10])  # IndexError: only rows 0-2 exist
+
+  [ERROR] Cell 10 failed: expected an indented block after 'if' statement on line 3 (<string>, line 5)
+  Code causing error:
+# CORRECT VERSION (uncomment to fix):
+my_list = [10, 20, 30]
+if len(my_list) > 5:
+    # print(my_list[5]) # ERROR PREVENTED
+else:
+    print(f"List only has {len(my_list)} elements")
+# 
+# For dataframes:
+if len(df) > 10:
+    print(df.iloc[10])
+else:
+    print(f"DataFrame only has {len(df)} rows")
+
+Salary still accessible: [50000, 60000, 70000, 80000]
+Data preprocessed!
+     x   y
+0  1.0  10
+1  2.0  20
+2  NaN  30
+3  4.0  40
+Data preprocessed!
+     x   y
+0  1.0  10
+1  2.0  20
+2  4.0  40
+X shape: (3, 2)
+y shape: (4,)
+Model trained successfully!
+   feature1  feature2  target
+0       1.0      10.0       0
+1       2.0       NaN       1
+2       NaN      30.0       0
+3       4.0      40.0       1
+4       5.0      50.0       0
+  [ERROR] Cell 26 failed: single positional indexer is out-of-bounds
+  Code causing error:
+# List indexing
+my_list = [10, 20, 30]
+# print(my_list[5]) # ERROR PREVENTED  # IndexError: only indices 0-2 exist
+
+# DataFrame iloc
+df = pd.DataFrame({'x': [1, 2, 3]})
+print(df.iloc[10])  # IndexError: only rows 0-2 exist
+
+  [ERROR] Cell 27 failed: expected an indented block after 'if' statement on line 3 (<string>, line 5)
+  Code causing error:
+# CORRECT VERSION (uncomment to fix):
+my_list = [10, 20, 30]
+if len(my_list) > 5:
+    # print(my_list[5]) # ERROR PREVENTED
+else:
+    print(f"List only has {len(my_list)} elements")
+# 
+# For dataframes:
+if len(df) > 10:
+    print(df.iloc[10])
+else:
+    print(f"DataFrame only has {len(df)} rows")
+
+   feature1  feature2  target
+0       1.0      10.0       0
+1       2.0       NaN       1
+2       NaN      30.0       0
+3       4.0      40.0       1
+4       5.0      50.0       0
+Model trained successfully!
+age      object
+score    object
+dtype: object
+Mean age: 32.5
+age      int64
+score    int64
+dtype: object
+Original dtype: int64
+After NaN dtype: float64
+   count
+0    1.0
+1    2.0
+2    3.0
+3    4.0
+4    NaN
+Mixed dtype: object
+Nullable int dtype: Int64
+count    Int64
+dtype: object
+Correct predictions: [0 0]
+No leakage: test data never influenced scaler fitting
+Train indices (changes every run): [ 2 14 16 18 12  0  8]
+Model score (varies): 0.6666666666666666
+Reproducible score: 0.3333333333333333
+Uncomment above to see: cell runs but gives no feedback
+Processed 0 items...
+Processed 100000 items...
+Processed 200000 items...
+Processed 300000 items...
+Processed 400000 items...
+Processed 500000 items...
+Processed 600000 items...
+Processed 700000 items...
+Processed 800000 items...
+Processed 900000 items...
+To simulate: Uncomment above - your raw data would be overwritten!
+Original data preserved!
+To simulate: Open data/sample_data.csv in Excel, then try to write to it.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Example shown commented to prevent crash.
+Memory error occurs when array size exceeds available RAM.
+Array shape: (1000, 1000)
+Memory usage: 3.81 MB
+Result with n=100: 24502500
+Vectorized result: 24502500
+  [FAILURE] Notebook c:\project\NM\Module 02 - Code Notebook and Dependencies\02_data_and_ml_errors.ipynb encountered errors.
